@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package round;
+
+option go_package = "go-grpc-alltoall/proto;roundpb";
+
+message RoundMessage {
+  string from = 1;
+  string content = 2;
+}
+
+message Ack {
+  bool ok = 1;
+}
+
+service RoundService {
+  rpc SendMessage (RoundMessage) returns (Ack);
+}

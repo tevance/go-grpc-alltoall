@@ -13,6 +13,11 @@ message Ack {
   bool ok = 1;
 }
 
+message DoneMessage {
+  string from = 1;
+}
+
 service RoundService {
   rpc SendMessage (RoundMessage) returns (Ack);
+  rpc NotifyDone (DoneMessage) returns (Ack);
 }

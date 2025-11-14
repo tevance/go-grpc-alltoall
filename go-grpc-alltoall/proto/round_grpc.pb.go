@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	RoundService_SendMessage_FullMethodName = "/round.RoundService/SendMessage"
+	RoundService_NotifyDone_FullMethodName  = "/round.RoundService/NotifyDone"
 )
 
 // RoundServiceClient is the client API for RoundService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RoundServiceClient interface {
 	SendMessage(ctx context.Context, in *RoundMessage, opts ...grpc.CallOption) (*Ack, error)
+	NotifyDone(ctx context.Context, in *DoneMessage, opts ...grpc.CallOption) (*Ack, error)
 }
 
 type roundServiceClient struct {
@@ -47,11 +49,22 @@ func (c *roundServiceClient) SendMessage(ctx context.Context, in *RoundMessage, 
 	return out, nil
 }
 
+func (c *roundServiceClient) NotifyDone(ctx context.Context, in *DoneMessage, opts ...grpc.CallOption) (*Ack, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Ack)
+	err := c.cc.Invoke(ctx, RoundService_NotifyDone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RoundServiceServer is the server API for RoundService service.
 // All implementations must embed UnimplementedRoundServiceServer
 // for forward compatibility.
 type RoundServiceServer interface {
 	SendMessage(context.Context, *RoundMessage) (*Ack, error)
+	NotifyDone(context.Context, *DoneMessage) (*Ack, error)
 	mustEmbedUnimplementedRoundServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedRoundServiceServer struct{}
 
 func (UnimplementedRoundServiceServer) SendMessage(context.Context, *RoundMessage) (*Ack, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendMessage not implemented")
+}
+func (UnimplementedRoundServiceServer) NotifyDone(context.Context, *DoneMessage) (*Ack, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method NotifyDone not implemented")
 }
 func (UnimplementedRoundServiceServer) mustEmbedUnimplementedRoundServiceServer() {}
 func (UnimplementedRoundServiceServer) testEmbeddedByValue()                      {}
@@ -104,6 +120,24 @@ func _RoundService_SendMessage_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RoundService_NotifyDone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DoneMessage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RoundServiceServer).NotifyDone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RoundService_NotifyDone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RoundServiceServer).NotifyDone(ctx, req.(*DoneMessage))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RoundService_ServiceDesc is the grpc.ServiceDesc for RoundService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var RoundService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendMessage",
 			Handler:    _RoundService_SendMessage_Handler,
+		},
+		{
+			MethodName: "NotifyDone",
+			Handler:    _RoundService_NotifyDone_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

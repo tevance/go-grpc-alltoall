@@ -117,6 +117,50 @@ func (x *Ack) GetOk() bool {
 	return false
 }
 
+type DoneMessage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	From          string                 `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DoneMessage) Reset() {
+	*x = DoneMessage{}
+	mi := &file_proto_round_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DoneMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DoneMessage) ProtoMessage() {}
+
+func (x *DoneMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_round_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DoneMessage.ProtoReflect.Descriptor instead.
+func (*DoneMessage) Descriptor() ([]byte, []int) {
+	return file_proto_round_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DoneMessage) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
 var File_proto_round_proto protoreflect.FileDescriptor
 
 const file_proto_round_proto_rawDesc = "" +
@@ -126,9 +170,14 @@ const file_proto_round_proto_rawDesc = "" +
 	"\x04from\x18\x01 \x01(\tR\x04from\x12\x18\n" +
 	"\acontent\x18\x02 \x01(\tR\acontent\"\x15\n" +
 	"\x03Ack\x12\x0e\n" +
-	"\x02ok\x18\x01 \x01(\bR\x02ok2>\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\"!\n" +
+	"\vDoneMessage\x12\x12\n" +
+	"\x04from\x18\x01 \x01(\tR\x04from2l\n" +
 	"\fRoundService\x12.\n" +
 	"\vSendMessage\x12\x13.round.RoundMessage\x1a\n" +
+	".round.Ack\x12,\n" +
+	"\n" +
+	"NotifyDone\x12\x12.round.DoneMessage\x1a\n" +
 	".round.AckB Z\x1ego-grpc-alltoall/proto;roundpbb\x06proto3"
 
 var (
@@ -143,16 +192,19 @@ func file_proto_round_proto_rawDescGZIP() []byte {
 	return file_proto_round_proto_rawDescData
 }
 
-var file_proto_round_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_proto_round_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_proto_round_proto_goTypes = []any{
 	(*RoundMessage)(nil), // 0: round.RoundMessage
 	(*Ack)(nil),          // 1: round.Ack
+	(*DoneMessage)(nil),  // 2: round.DoneMessage
 }
 var file_proto_round_proto_depIdxs = []int32{
 	0, // 0: round.RoundService.SendMessage:input_type -> round.RoundMessage
-	1, // 1: round.RoundService.SendMessage:output_type -> round.Ack
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	2, // 1: round.RoundService.NotifyDone:input_type -> round.DoneMessage
+	1, // 2: round.RoundService.SendMessage:output_type -> round.Ack
+	1, // 3: round.RoundService.NotifyDone:output_type -> round.Ack
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -169,7 +221,7 @@ func file_proto_round_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_round_proto_rawDesc), len(file_proto_round_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

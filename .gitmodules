@@ -1,0 +1,3 @@
+[submodule "code/go-grpc-alltoall"]
+	path = code/go-grpc-alltoall
+	url = https://gitlab.inf.unibe.ch/crypto-students/2025.msc.evance.tarimo.git
